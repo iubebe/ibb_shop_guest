@@ -4,7 +4,7 @@ interface ComingSoonProps {
   shopName?: string
 }
 
-/** Shown while the shop admin has not finished the first setup. */
+/** Shown while the shop has no usable `SHOP_TYPE` (not configured, or newer than this build). */
 export function ComingSoon({ shopName }: ComingSoonProps) {
   return (
     <main className="mx-auto flex min-h-svh w-full max-w-md flex-col items-center justify-center gap-3 px-4 text-center">

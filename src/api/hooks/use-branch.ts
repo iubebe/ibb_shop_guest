@@ -9,7 +9,7 @@ export async function getPublicBranch() {
   return data
 }
 
-/** Shop name, type and setup state, available before any table/menu is loaded. */
+/** Shop name and type (`SHOP_TYPE`), available before any table/menu is loaded. */
 export function usePublicBranch() {
   return useQuery({
     queryKey: queryKeys.publicBranch,

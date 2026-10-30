@@ -1,8 +1,8 @@
-import { Suspense } from 'react'
+import { createElement, Suspense } from 'react'
 import { usePublicBranch } from '@/api/hooks'
 import { ComingSoon } from '@/components/coming-soon'
 import { Button } from '@/components/ui/button'
-import { LAYOUTS } from '@/layouts/registry'
+import { getLayout } from '@/layouts/registry'
 
 function Splash() {
   return (
@@ -12,7 +12,7 @@ function Splash() {
   )
 }
 
-/** Picks the layout the admin chose in the first setup; "Coming Soon" until then. */
+/** Picks the layout of the deployment's `SHOP_TYPE`; "Coming Soon" when there is none. */
 export default function App() {
   const branch = usePublicBranch()
 
@@ -28,13 +28,15 @@ export default function App() {
     )
   }
 
-  const { shopType, setupCompleted, name } = branch.data
-  if (!setupCompleted || !shopType) return <ComingSoon shopName={name} />
+  const { shopType, name } = branch.data
+  const Layout = shopType ? getLayout(shopType) : undefined
+  // No type configured, or one this build has no layout for yet: never a blank page.
+  if (!Layout) return <ComingSoon shopName={name} />
 
-  const Layout = LAYOUTS[shopType]
   return (
     <Suspense fallback={<Splash />}>
-      <Layout />
+      {/* Layouts are module-level constants, so the element type is stable across renders. */}
+      {createElement(Layout)}
     </Suspense>
   )
 }

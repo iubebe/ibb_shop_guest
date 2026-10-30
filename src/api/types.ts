@@ -1,12 +1,11 @@
-/** Mirrors `ShopType` in the backend; each value needs a layout in `src/layouts/registry.ts`. */
-export type ShopType = 'food' | 'flower'
+/** Shop types this build has a layout for (see `src/layouts/registry.ts`). */
+export type KnownShopType = 'food' | 'flower'
 
-/** `GET /branch/public`: what the shop admin decided in the first setup. */
+/** `GET /branch/public`. */
 export interface PublicBranch {
   name: string
-  /** Null until the admin runs the first setup. */
-  shopType: ShopType | null
-  setupCompleted: boolean
+  /** `SHOP_TYPE` of the deployment; null = not configured. Any string: the backend may know types newer than this build. */
+  shopType: string | null
 }
 
 /** Response shapes of `ibb_shop_backend` (`src/modules/guest/guest.types.ts`). */
