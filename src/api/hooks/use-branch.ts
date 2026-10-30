@@ -2,17 +2,18 @@ import { useQuery } from '@tanstack/react-query'
 import { apiClient } from '@/api/client'
 import { queryKeys } from '@/api/query-keys'
 import { API_ROUTES } from '@/api/routes'
+import type { PublicBranch } from '@/api/types'
 
-export async function getPublicBranchName() {
-  const { data } = await apiClient.get<{ name: string }>(API_ROUTES.publicBranch)
-  return data.name
+export async function getPublicBranch() {
+  const { data } = await apiClient.get<PublicBranch>(API_ROUTES.publicBranch)
+  return data
 }
 
-/** The shop name, available before any table/menu is loaded. */
-export function usePublicBranchName() {
+/** Shop name, type and setup state, available before any table/menu is loaded. */
+export function usePublicBranch() {
   return useQuery({
     queryKey: queryKeys.publicBranch,
-    queryFn: getPublicBranchName,
-    staleTime: 10 * 60_000,
+    queryFn: getPublicBranch,
+    staleTime: 60_000,
   })
 }
