@@ -1,6 +1,6 @@
-import { MenuPage } from '@/features/menu/menu-page'
+import { FlowerPage } from '@/features/flower/flower-page'
 
-/** Flower shops. Starts on the shared catalogue page; give it its own pages here as the design grows. */
+/** Flower shops: swipe-to-discover first, photo grid second, floating checkout. */
 export function FlowerLayout() {
-  return <MenuPage />
+  return <FlowerPage />
 }

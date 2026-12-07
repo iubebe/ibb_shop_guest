@@ -10,6 +10,7 @@ import { OrdersPanel } from '@/features/orders/orders-panel'
 import { selectCartCount, useCartStore } from '@/stores/cart-store'
 
 interface NavDrawerProps {
+  shopName: string
   tableName: string
   categories: MenuCategory[]
   selectedCategoryId: string
@@ -17,7 +18,7 @@ interface NavDrawerProps {
 }
 
 /** Right-side navigation: categories, cart, and orders of the current table. */
-export function NavDrawer({ tableName, categories, selectedCategoryId, onSelectCategory }: NavDrawerProps) {
+export function NavDrawer({ shopName, tableName, categories, selectedCategoryId, onSelectCategory }: NavDrawerProps) {
   const [open, setOpen] = useState(false)
   const cartCount = useCartStore(selectCartCount)
   const [tab, setTab] = useState('categories')
@@ -38,7 +39,7 @@ export function NavDrawer({ tableName, categories, selectedCategoryId, onSelectC
       </SheetTrigger>
       <SheetContent side="right" className="w-[88%] max-w-sm overflow-y-auto pb-[env(safe-area-inset-bottom)]">
         <SheetHeader>
-          <SheetTitle className="text-lg">Quán Cuốn 3 Miền</SheetTitle>
+          <SheetTitle className="text-lg">{shopName}</SheetTitle>
           <SheetDescription>{tableName} · Danh mục, giỏ hàng và đơn hàng</SheetDescription>
         </SheetHeader>
         <div className="flex flex-col gap-4 px-4 pb-4">
