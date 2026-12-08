@@ -7,9 +7,9 @@ import { useTableStore } from '@/stores/table-store'
 const timeFormat = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit' })
 
 function servedLabel(served: number, quantity: number) {
-  if (served >= quantity) return 'Đã phục vụ'
-  if (served === 0) return 'Chưa phục vụ'
-  return `Đã phục vụ ${served}/${quantity}`
+  if (served >= quantity) return 'Đã ra đơn'
+  if (served === 0) return 'Chưa ra đơn'
+  return `Đã ra đơn ${served}/${quantity}`
 }
 
 export function OrdersPanel() {
@@ -28,7 +28,7 @@ export function OrdersPanel() {
     )
   }
   if (orders.length === 0) {
-    return <p className="py-8 text-center text-muted-foreground">Bàn chưa có đơn hàng nào.</p>
+    return <p className="py-8 text-center text-muted-foreground">Chưa có đơn hàng nào.</p>
   }
 
   return (

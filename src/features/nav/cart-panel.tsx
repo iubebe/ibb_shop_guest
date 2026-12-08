@@ -11,7 +11,13 @@ const isValidPhone = (phone: string) => /^\+?\d{8,15}$/.test(phone.replace(PHONE
 const INPUT_CLASS =
   'h-11 w-full rounded-md border border-input bg-background px-3 text-base placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
 
-export function CartPanel({ onOrdered }: { onOrdered: () => void }) {
+interface CartPanelProps {
+  onOrdered: () => void
+  /** Wording of the order button, per shop type. */
+  submitLabel?: string
+}
+
+export function CartPanel({ onOrdered, submitLabel = 'Đặt món' }: CartPanelProps) {
   const qrToken = useTableStore((state) => state.qrToken)
   const placeOrder = usePlaceOrder(qrToken)
   const clear = useCartStore((state) => state.clear)
@@ -98,7 +104,7 @@ export function CartPanel({ onOrdered }: { onOrdered: () => void }) {
       </fieldset>
       {placeOrder.isError && (
         <p role="alert" className="text-sm text-destructive">
-          Đặt món không thành công: {placeOrder.error.message}
+          {submitLabel} không thành công: {placeOrder.error.message}
         </p>
       )}
       <Button
@@ -121,7 +127,7 @@ export function CartPanel({ onOrdered }: { onOrdered: () => void }) {
           )
         }
       >
-        {placeOrder.isPending ? 'Đang gửi...' : 'Đặt món'}
+        {placeOrder.isPending ? 'Đang gửi...' : submitLabel}
       </Button>
     </div>
   )
