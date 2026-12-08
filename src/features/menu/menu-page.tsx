@@ -110,6 +110,7 @@ export function MenuPage() {
       subtitle={`${table.data.name} · ${category?.name ?? 'Tất cả'}`}
       nav={
         <NavDrawer
+          shopName={shopName || 'Thực đơn'}
           tableName={table.data.name}
           categories={categories}
           selectedCategoryId={category?.id ?? ALL_CATEGORY_ID}
