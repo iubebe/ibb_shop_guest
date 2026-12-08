@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.4.0](https://github.com/iubebe/ibb_shop_guest/compare/ibb_shop_guest-v1.3.1...ibb_shop_guest-v1.4.0) (2026-12-08)
+
+
+### Features
+
+* shop type ([fba1116](https://github.com/iubebe/ibb_shop_guest/commit/fba11169d9c55ed3cd0b264259f83e7cdcf1e4f7))
+
+
+### Bug Fixes
+
+* adjust shop type ([f2f497c](https://github.com/iubebe/ibb_shop_guest/commit/f2f497ce7b453b7c73d2fd2801ae1225bf50839b))
+* cva security ([e925bc9](https://github.com/iubebe/ibb_shop_guest/commit/e925bc985affac47117e606c8baccb3d45e41df2))
+* layout flower ([5dabfe3](https://github.com/iubebe/ibb_shop_guest/commit/5dabfe328b86b3cd4787366e125046f127020a1e))
+
 ## [1.3.1](https://github.com/iubebe/ibb_shop_guest/compare/ibb_shop_guest-v1.3.0...ibb_shop_guest-v1.3.1) (2026-10-22)
 
 
